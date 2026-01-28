@@ -1,0 +1,75 @@
+services:
+  sortarr:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sortarr:latest
+    container_name: sortarr
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8000"
+    volumes:
+      # Database and app data (persistent)
+      - sortarr-data:/app/data
+      # Source media folder (where incoming files are)
+      - ${SOURCE_DIR:-./media/source}:/media/source
+      # Destination media folder (where organized files go)
+      - ${DEST_DIR:-./media/organized}:/media/organized
+    environment:
+      # Server
+      - DEBUG=${DEBUG:-false}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+
+      # Database
+      - DATABASE_URL=sqlite+aiosqlite:///./data/sortarr.db
+
+      # Paths (inside container)
+      - DEFAULT_SOURCE_DIR=/media/source
+      - DEFAULT_DEST_DIR=/media/organized
+
+      # File processing
+      - FILE_STABILITY_SECONDS=${FILE_STABILITY_SECONDS:-3}
+      - SUPPORTED_EXTENSIONS=${SUPPORTED_EXTENSIONS:-.mp4,.mkv,.avi,.mov,.wmv,.m4v,.webm}
+
+      # Screenshots
+      - SCREENSHOT_COUNT=${SCREENSHOT_COUNT:-3}
+      - SCREENSHOT_POSITIONS=${SCREENSHOT_POSITIONS:-0.25,0.50,0.70}
+      - SCREENSHOT_FORMAT=${SCREENSHOT_FORMAT:-jpg}
+      - SCREENSHOT_QUALITY=${SCREENSHOT_QUALITY:-85}
+
+      # Matching thresholds
+      - CONFIDENCE_HIGH=${CONFIDENCE_HIGH:-0.90}
+      - CONFIDENCE_MEDIUM=${CONFIDENCE_MEDIUM:-0.60}
+
+      # Gemini AI (optional)
+      - GEMINI_ENABLED=${GEMINI_ENABLED:-false}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.0-flash}
+      - GEMINI_CONTEXT_PROMPT=${GEMINI_CONTEXT_PROMPT:-}
+
+      # SMTP notifications (optional)
+      - SMTP_HOST=${SMTP_HOST:-}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SMTP_FROM=${SMTP_FROM:-}
+      - SMTP_TO=${SMTP_TO:-}
+
+      # Webhooks (optional)
+      - WEBHOOK_DISCORD=${WEBHOOK_DISCORD:-}
+      - WEBHOOK_SLACK=${WEBHOOK_SLACK:-}
+      - WEBHOOK_GENERIC=${WEBHOOK_GENERIC:-}
+
+      # Authentication (optional)
+      - AUTH_ENABLED=${AUTH_ENABLED:-false}
+      - SECRET_KEY=${SECRET_KEY:-change-this-in-production}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  sortarr-data:
+    name: sortarr-data

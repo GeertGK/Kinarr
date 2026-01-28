@@ -1,0 +1,53 @@
+# ===================
+# Web Framework
+# ===================
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# ===================
+# Database
+# ===================
+sqlalchemy==2.0.25
+aiosqlite==0.19.0
+
+# ===================
+# Validation & Settings
+# ===================
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# ===================
+# File Processing
+# ===================
+watchdog==3.0.0
+ffmpeg-python==0.2.0
+Pillow>=10.0.0
+aiofiles==23.2.1
+
+# ===================
+# AI Classification
+# ===================
+google-generativeai>=0.8.0
+
+# ===================
+# Matching
+# ===================
+rapidfuzz==3.6.1
+
+# ===================
+# Notifications
+# ===================
+aiosmtplib==3.0.1
+httpx==0.26.0
+
+# ===================
+# Authentication
+# ===================
+python-jose[cryptography]==3.3.0
+bcrypt==4.0.1
+
+# ===================
+# Utilities
+# ===================
+python-dateutil==2.8.2
