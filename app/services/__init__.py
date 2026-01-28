@@ -1,4 +1,4 @@
-"""Core services for Sortarr."""
+"""Core services for Kinarr."""
 
 from app.services.file_processor import FileProcessor
 from app.services.watcher import FileWatcher

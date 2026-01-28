@@ -1,7 +1,7 @@
 import axios from 'axios'
 import router from '@/router'
 
-const TOKEN_KEY = 'sortarr_token'
+const TOKEN_KEY = 'kinarr_token'
 
 const api = axios.create({
   baseURL: '/api',

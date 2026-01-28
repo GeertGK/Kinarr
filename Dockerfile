@@ -1,4 +1,4 @@
-# Multi-stage Dockerfile for Sortarr
+# Multi-stage Dockerfile for Kinarr
 
 # Stage 1: Build frontend
 FROM node:20-alpine AS frontend-builder
@@ -34,7 +34,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Create non-root user
-RUN useradd --create-home --shell /bin/bash sortarr
+RUN useradd --create-home --shell /bin/bash kinarr
 
 WORKDIR /app
 
@@ -53,13 +53,13 @@ COPY docker-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
 
 # Create data directory with proper permissions
-RUN mkdir -p /app/data && chown -R sortarr:sortarr /app/data && chmod 755 /app/data
+RUN mkdir -p /app/data && chown -R kinarr:kinarr /app/data && chmod 755 /app/data
 
-# Ensure app directory is owned by sortarr
-RUN chown -R sortarr:sortarr /app
+# Ensure app directory is owned by kinarr
+RUN chown -R kinarr:kinarr /app
 
 # Switch to non-root user
-USER sortarr
+USER kinarr
 
 # Environment variables
 ENV PYTHONUNBUFFERED=1 \

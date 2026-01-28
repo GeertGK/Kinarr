@@ -91,7 +91,7 @@ class NotificationService:
             from email.mime.text import MIMEText
 
             msg = MIMEText(f"{notification.message}\n\nLevel: {notification.level}")
-            msg["Subject"] = f"[Sortarr] {notification.title}"
+            msg["Subject"] = f"[Kinarr] {notification.title}"
             msg["From"] = settings.smtp_from
             msg["To"] = settings.smtp_to
 
@@ -127,7 +127,7 @@ class NotificationService:
                     "description": notification.message,
                     "color": colors.get(notification.level, 3447003),
                     "timestamp": notification.created_at.isoformat(),
-                    "footer": {"text": "Sortarr"},
+                    "footer": {"text": "Kinarr"},
                 }]
             }
 
@@ -177,7 +177,7 @@ class NotificationService:
                         "type": "context",
                         "elements": [{
                             "type": "mrkdwn",
-                            "text": f"Sortarr | {notification.created_at.strftime('%Y-%m-%d %H:%M:%S')}",
+                            "text": f"Kinarr | {notification.created_at.strftime('%Y-%m-%d %H:%M:%S')}",
                         }]
                     }
                 ]

@@ -65,7 +65,7 @@
         <circle cx="36" cy="22" r="2" fill="#00f0ff"/>
       </g>
 
-      <!-- SORTARR text -->
+      <!-- KINARR text -->
       <text
         x="55"
         y="35"
@@ -76,7 +76,7 @@
         fill="url(#chromeGradient)"
         filter="url(#neonGlow)"
       >
-        SORTARR
+        KINARR
       </text>
 
       <!-- Underline accent -->

@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     )
 
     # Application
-    app_name: str = "Sortarr"
+    app_name: str = "Kinarr"
     debug: bool = False
     log_level: str = "INFO"
 
@@ -28,7 +28,7 @@ class Settings(BaseSettings):
     def database_url(self) -> str:
         """Generate database URL from data_dir."""
         # Resolve to absolute path
-        db_path = self.data_dir.resolve() / "sortarr.db"
+        db_path = self.data_dir.resolve() / "kinarr.db"
         return f"sqlite+aiosqlite:///{db_path}"
     default_source_dir: Path = Path("/media/source")
     default_dest_dir: Path = Path("/media/organized")

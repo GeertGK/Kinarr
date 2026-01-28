@@ -18,7 +18,7 @@ export interface SetupStatus {
   setup_completed: boolean
 }
 
-const TOKEN_KEY = 'sortarr_token'
+const TOKEN_KEY = 'kinarr_token'
 
 export const useAuthStore = defineStore('auth', () => {
   const token = ref<string | null>(localStorage.getItem(TOKEN_KEY))

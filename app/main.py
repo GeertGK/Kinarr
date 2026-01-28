@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     """Application lifespan manager."""
     # Startup
-    logger.info("Starting Sortarr...")
+    logger.info("Starting Kinarr...")
 
     # Initialize database
     await init_db()
@@ -46,7 +46,7 @@ async def lifespan(app: FastAPI):
     yield
 
     # Shutdown
-    logger.info("Shutting down Sortarr...")
+    logger.info("Shutting down Kinarr...")
 
     # Stop all watchers
     watcher = get_watcher()
@@ -55,7 +55,7 @@ async def lifespan(app: FastAPI):
     # Close database connections
     await close_db()
 
-    logger.info("Sortarr stopped")
+    logger.info("Kinarr stopped")
 
 
 app = FastAPI(

@@ -4,11 +4,11 @@
       <div class="login-card glass">
         <!-- Logo -->
         <div class="login-logo">
-          <SortarrLogo :collapsed="false" />
+          <KinarrLogo :collapsed="false" />
         </div>
 
         <h1 class="login-title">Welcome Back</h1>
-        <p class="login-subtitle">Sign in to continue to Sortarr</p>
+        <p class="login-subtitle">Sign in to continue to Kinarr</p>
 
         <!-- Error Alert -->
         <v-alert
@@ -67,7 +67,7 @@
 
       <!-- Footer -->
       <div class="login-footer">
-        <span>Sortarr - Media Organization</span>
+        <span>Kinarr - Media Organization</span>
       </div>
     </div>
   </div>
@@ -77,7 +77,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import SortarrLogo from '@/components/SortarrLogo.vue'
+import KinarrLogo from '@/components/KinarrLogo.vue'
 
 const router = useRouter()
 const authStore = useAuthStore()

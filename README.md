@@ -1,6 +1,6 @@
-# Sortarr
+# Kinarr
 
-A smart media organizer for home videos with Plex/Jellyfin compatible output. Sortarr automatically monitors folders, classifies media files using AI, and organizes them into a proper folder structure with metadata.
+A smart media organizer for home videos with Plex/Jellyfin compatible output. Kinarr automatically monitors folders, classifies media files using AI, and organizes them into a proper folder structure with metadata.
 
 ## Features
 
@@ -23,9 +23,9 @@ Create a `docker-compose.yml` file:
 
 ```yaml
 services:
-  sortarr:
-    image: ghcr.io/geertgk/sortarr:latest
-    container_name: sortarr
+  kinarr:
+    image: ghcr.io/geertgk/kinarr:latest
+    container_name: kinarr
     restart: unless-stopped
     environment:
       - TZ=Europe/Amsterdam
@@ -55,12 +55,12 @@ docker compose up -d
 
 ### Example with Servarr Stack
 
-If you're running Sonarr/Radarr, you can add Sortarr to your existing stack:
+If you're running Sonarr/Radarr, you can add Kinarr to your existing stack:
 
 ```yaml
-  sortarr:
-    image: ghcr.io/geertgk/sortarr:latest
-    container_name: sortarr
+  kinarr:
+    image: ghcr.io/geertgk/kinarr:latest
+    container_name: kinarr
     restart: unless-stopped
     environment:
       - TZ=Europe/Amsterdam
@@ -68,7 +68,7 @@ If you're running Sonarr/Radarr, you can add Sortarr to your existing stack:
       - DEFAULT_DEST_DIR=/data/organized
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - /docker/sortarr/config:/app/data
+      - /docker/kinarr/config:/app/data
       - /media:/data
     ports:
       - 8080:8000
@@ -86,8 +86,8 @@ If you're running Sonarr/Radarr, you can add Sortarr to your existing stack:
 
 #### Backend Setup
 ```bash
-git clone https://github.com/GeertGK/Sortarr.git
-cd Sortarr
+git clone https://github.com/GeertGK/Kinarr.git
+cd Kinarr
 
 python -m venv venv
 source venv/bin/activate
@@ -151,7 +151,7 @@ Get your API key at [Google AI Studio](https://aistudio.google.com/apikey).
 
 ### Authentication (Optional)
 
-Protect your Sortarr instance with login authentication:
+Protect your Kinarr instance with login authentication:
 
 | Variable | Description | Default |
 |----------|-------------|---------|
@@ -198,7 +198,7 @@ In the Pending Files view:
 
 ## Output Structure
 
-Sortarr generates Jellyfin/Plex compatible folder structures:
+Kinarr generates Jellyfin/Plex compatible folder structures:
 
 ```
 TV Shows/
@@ -222,7 +222,7 @@ Movies/
 
 ## API
 
-Sortarr exposes a REST API at `/api`. Key endpoints:
+Kinarr exposes a REST API at `/api`. Key endpoints:
 
 - `GET /api/library` - List library items
 - `GET /api/files` - List processed files

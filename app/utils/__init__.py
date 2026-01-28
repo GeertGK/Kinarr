@@ -1,4 +1,4 @@
-"""Utility functions for Sortarr."""
+"""Utility functions for Kinarr."""
 
 from app.utils.helpers import (
     sanitize_filename,

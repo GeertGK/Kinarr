@@ -4,10 +4,10 @@
       <div class="setup-card glass">
         <!-- Logo -->
         <div class="setup-logo">
-          <SortarrLogo :collapsed="false" />
+          <KinarrLogo :collapsed="false" />
         </div>
 
-        <h1 class="setup-title">Welcome to Sortarr</h1>
+        <h1 class="setup-title">Welcome to Kinarr</h1>
         <p class="setup-subtitle">Let's get you set up</p>
 
         <!-- Progress Steps -->
@@ -37,7 +37,7 @@
 
         <!-- Step 1: Choose Auth Mode -->
         <div v-if="step === 1" class="wizard-step">
-          <div class="section-label">How do you want to secure Sortarr?</div>
+          <div class="section-label">How do you want to secure Kinarr?</div>
           <p class="section-hint">Choose whether to require login or allow open access.</p>
 
           <div class="auth-mode-options">
@@ -48,7 +48,7 @@
             >
               <v-icon size="32" class="mb-2">mdi-lock-open-variant</v-icon>
               <span class="option-title">No Authentication</span>
-              <span class="option-desc">Anyone on your network can access Sortarr without logging in</span>
+              <span class="option-desc">Anyone on your network can access Kinarr without logging in</span>
             </div>
             <div
               class="auth-mode-option"
@@ -57,7 +57,7 @@
             >
               <v-icon size="32" class="mb-2">mdi-shield-lock</v-icon>
               <span class="option-title">Password Protected</span>
-              <span class="option-desc">Require username and password to access Sortarr</span>
+              <span class="option-desc">Require username and password to access Kinarr</span>
             </div>
           </div>
 
@@ -137,7 +137,7 @@
           <template v-else>
             <div class="section-label">Confirm Setup</div>
             <p class="section-hint">
-              You've chosen to run Sortarr without authentication.
+              You've chosen to run Kinarr without authentication.
               Anyone on your network will be able to access it.
             </p>
 
@@ -174,7 +174,7 @@
 
       <!-- Footer -->
       <div class="setup-footer">
-        <span>Sortarr - Media Organization</span>
+        <span>Kinarr - Media Organization</span>
       </div>
     </div>
   </div>
@@ -184,7 +184,7 @@
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import SortarrLogo from '@/components/SortarrLogo.vue'
+import KinarrLogo from '@/components/KinarrLogo.vue'
 import api from '@/stores/api'
 
 const router = useRouter()

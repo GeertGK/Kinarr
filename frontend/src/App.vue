@@ -11,7 +11,7 @@
     <aside class="sidebar" :class="{ 'sidebar-expanded': sidebarExpanded }">
       <!-- Logo -->
       <div class="sidebar-logo" @click="$router.push('/')">
-        <SortarrLogo :collapsed="!sidebarExpanded" />
+        <KinarrLogo :collapsed="!sidebarExpanded" />
       </div>
 
       <!-- Navigation Items -->
@@ -192,7 +192,7 @@ import { useNotificationStore } from '@/stores/notifications'
 import { useScanStore } from '@/stores/scan'
 import { useAuthStore } from '@/stores/auth'
 import ToastContainer from '@/components/ToastContainer.vue'
-import SortarrLogo from '@/components/SortarrLogo.vue'
+import KinarrLogo from '@/components/KinarrLogo.vue'
 import api from '@/stores/api'
 
 const { t, locale } = useI18n()
@@ -223,7 +223,7 @@ const currentTitle = computed(() => {
   if (item) return t(item.titleKey)
   if (route.path === '/settings') return t('nav.settings')
   if (route.path.startsWith('/library/')) return t('nav.library')
-  return 'Sortarr'
+  return 'Kinarr'
 })
 
 const isAuthPage = computed(() => {

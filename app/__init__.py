@@ -1,1 +1,1 @@
-# Sortarr - Media organizer for home videos
+# Kinarr - Media organizer for home videos

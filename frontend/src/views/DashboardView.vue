@@ -207,7 +207,7 @@
     <section v-if="libraryStore.items.length === 0 && !loading" class="empty-state">
       <div class="empty-content">
         <v-icon size="80" color="primary" class="mb-4">mdi-movie-open</v-icon>
-        <h2>Welcome to Sortarr</h2>
+        <h2>Welcome to Kinarr</h2>
         <p>Start by adding your first movie or TV show to your library.</p>
         <router-link to="/library" class="btn-neon mt-4">
           <v-icon start>mdi-plus</v-icon>

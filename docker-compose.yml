@@ -1,16 +1,16 @@
 services:
-  sortarr:
+  kinarr:
     build:
       context: .
       dockerfile: Dockerfile
-    image: sortarr:latest
-    container_name: sortarr
+    image: kinarr:latest
+    container_name: kinarr
     restart: unless-stopped
     ports:
       - "${PORT:-8080}:8000"
     volumes:
       # Database and app data (persistent)
-      - sortarr-data:/app/data
+      - kinarr-data:/app/data
       # Source media folder (where incoming files are)
       - ${SOURCE_DIR:-./media/source}:/media/source
       # Destination media folder (where organized files go)
@@ -21,7 +21,7 @@ services:
       - LOG_LEVEL=${LOG_LEVEL:-INFO}
 
       # Database
-      - DATABASE_URL=sqlite+aiosqlite:///./data/sortarr.db
+      - DATABASE_URL=sqlite+aiosqlite:///./data/kinarr.db
 
       # Paths (inside container)
       - DEFAULT_SOURCE_DIR=/media/source
@@ -71,5 +71,5 @@ services:
       start_period: 10s
 
 volumes:
-  sortarr-data:
-    name: sortarr-data
+  kinarr-data:
+    name: kinarr-data
